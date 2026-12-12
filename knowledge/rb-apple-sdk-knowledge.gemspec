@@ -10,12 +10,12 @@ Gem::Specification.new do |spec|
 
   spec.summary = "SQLite knowledge base of the local Xcode SDK Apple framework symbols, used by rb-apple-sdk-mac"
   spec.description = "Builds a SQLite knowledge base of every public Apple framework on the local Xcode SDK. Independently usable for IDE completion, lint, and RBS generation."
-  spec.homepage = "https://github.com/bash0C7/rb-apple-sdk-mac"
+  spec.homepage = "https://github.com/minishibakobo/rb-apple-sdk-mac"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 4.0"
 
   spec.metadata["homepage_uri"] = spec.homepage
-  spec.metadata["source_code_uri"] = "https://github.com/bash0C7/rb-apple-sdk-mac/tree/main/knowledge"
+  spec.metadata["source_code_uri"] = "https://github.com/minishibakobo/rb-apple-sdk-mac/tree/main/knowledge"
 
   gemspec = File.basename(__FILE__)
   spec.files = IO.popen(%w[git ls-files -z], chdir: __dir__, err: IO::NULL) do |ls|

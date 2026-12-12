@@ -23,12 +23,12 @@ Gem::Specification.new do |spec|
     raises RuntimeError and a thrown NSError raises AppleSDKMac::ObjcError.
     macOS 27+ / Ruby 4.0+.
   DESC
-  spec.homepage = "https://github.com/bash0C7/rb-apple-sdk-mac"
+  spec.homepage = "https://github.com/minishibakobo/rb-apple-sdk-mac"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 4.0"
 
   spec.metadata["homepage_uri"] = spec.homepage
-  spec.metadata["source_code_uri"] = "https://github.com/bash0C7/rb-apple-sdk-mac"
+  spec.metadata["source_code_uri"] = "https://github.com/minishibakobo/rb-apple-sdk-mac"
 
   gemspec = File.basename(__FILE__)
   spec.files = IO.popen(%w[git ls-files -z], chdir: __dir__, err: IO::NULL) do |ls|

@@ -1,6 +1,6 @@
 # apple_sdk_mac-irb
 
-IRB autocomplete, documentation preview, and discover prefetch for [rb-apple-sdk-mac](https://github.com/bash0C7/rb-apple-sdk-mac).
+IRB autocomplete, documentation preview, and discover prefetch for [rb-apple-sdk-mac](https://github.com/minishibakobo/rb-apple-sdk-mac).
 
 This is a sub-gem of the parent repository with its own gemspec and a `path:` dependency on the parent. It is not published to rubygems.org. It keeps `irb`, `reline`, and `repl_type_completor` out of the main gem's dependencies.
 
