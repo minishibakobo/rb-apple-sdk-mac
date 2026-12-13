@@ -25,7 +25,7 @@ The repository also holds these sub-gems, each with its own gemspec:
 Install from source:
 
 ```bash
-git clone https://github.com/bash0C7/rb-apple-sdk-mac.git
+git clone https://github.com/minishibakobo/rb-apple-sdk-mac.git
 cd rb-apple-sdk-mac
 bundle install
 bundle exec rake compile

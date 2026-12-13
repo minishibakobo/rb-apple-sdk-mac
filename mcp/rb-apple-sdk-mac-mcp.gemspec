@@ -18,12 +18,12 @@ Gem::Specification.new do |spec|
     UI. Bound to the parent gem via path: dependency, never published
     independently to rubygems.org.
   DESC
-  spec.homepage = "https://github.com/bash0C7/rb-apple-sdk-mac"
+  spec.homepage = "https://github.com/minishibakobo/rb-apple-sdk-mac"
   spec.license = "MIT"
   spec.required_ruby_version = ">= 4.0"
 
   spec.metadata["homepage_uri"] = spec.homepage
-  spec.metadata["source_code_uri"] = "https://github.com/bash0C7/rb-apple-sdk-mac/tree/main/mcp"
+  spec.metadata["source_code_uri"] = "https://github.com/minishibakobo/rb-apple-sdk-mac/tree/main/mcp"
 
   spec.files = Dir.chdir(__dir__) do
     Dir.glob(["lib/**/*.rb", "exe/*", "scripts/*", "docs/resources/*.md", "README.md"]).reject { |f| File.directory?(f) }

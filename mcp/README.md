@@ -1,6 +1,6 @@
 # rb-apple-sdk-mac-mcp
 
-MCP server that exposes [rb-apple-sdk-mac](https://github.com/bash0C7/rb-apple-sdk-mac)'s Apple SDK Knowledge Base to MCP-capable AI coding agents (Claude Code, Claude Desktop, and others).
+MCP server that exposes [rb-apple-sdk-mac](https://github.com/minishibakobo/rb-apple-sdk-mac)'s Apple SDK Knowledge Base to MCP-capable AI coding agents (Claude Code, Claude Desktop, and others).
 
 This is a sub-gem of the parent repository with its own gemspec and a `path:` dependency on the parent. It is not published to rubygems.org.
 

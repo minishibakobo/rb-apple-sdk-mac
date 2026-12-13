@@ -31,7 +31,7 @@ module AppleSDKMac
       sdk_version = ENV["APPLE_SDK_MAC_SDK_VERSION"] || "(macOS SDK detection requires KnowledgeCache.sdk_version)"
       gem_version = defined?(AppleSdkMac::VERSION) ? AppleSdkMac::VERSION : "unknown"
       workaround = @hint ||
-        "See https://github.com/bash0C7/rb-apple-sdk-mac for guidance on writing a Swift / C wrapper."
+        "See https://github.com/minishibakobo/rb-apple-sdk-mac for guidance on writing a Swift / C wrapper."
       <<~MSG.chomp
         AppleSDKMac::UnsupportedPatternError:
           Symbol '#{@framework}::#{@symbol}' uses pattern that cannot be bridged.
@@ -46,7 +46,7 @@ module AppleSDKMac
           Workaround:
             #{workaround}
 
-          Report at https://github.com/bash0C7/rb-apple-sdk-mac/issues if you
+          Report at https://github.com/minishibakobo/rb-apple-sdk-mac/issues if you
           believe this pattern should be supported.
       MSG
     end

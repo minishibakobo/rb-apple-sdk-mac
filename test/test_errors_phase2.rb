@@ -59,7 +59,7 @@ class TestErrorsPhase2 < Test::Unit::TestCase
     assert_match(/Knowledge Base schema:/, msg)
     assert_match(/Workaround:/, msg)
     assert_match(/Use Swift package wrapper/, msg)
-    assert_match(%r{https://github.com/bash0C7/rb-apple-sdk-mac/issues}, msg)
+    assert_match(%r{https://github.com/minishibakobo/rb-apple-sdk-mac/issues}, msg)
   end
 
   def test_unsupported_pattern_error_diagnostic_message_default_workaround

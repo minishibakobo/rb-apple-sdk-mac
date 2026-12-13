@@ -13,7 +13,7 @@ A SQLite knowledge base of every public Apple framework on the local Xcode SDK. 
 Install from source:
 
 ```bash
-git clone https://github.com/bash0C7/rb-apple-sdk-mac.git
+git clone https://github.com/minishibakobo/rb-apple-sdk-mac.git
 cd rb-apple-sdk-mac/knowledge
 bundle install
 ```
