@@ -3,8 +3,7 @@ require "test_helper"
 
 class TestPublicApiDiscoverPolymorphic < Test::Unit::TestCase
   def teardown
-    cache = AppleSDKMac.knowledge_cache
-    cache.respond_to?(:clear_transient!) && cache.clear_transient!
+    @cache&.clear_transient!
   end
 
   def test_synthesize_c_symbol_record
@@ -137,7 +136,7 @@ class TestPublicApiDiscoverPolymorphic < Test::Unit::TestCase
   end
 
   def test_knowledge_cache_register_and_lookup_transient
-    cache = AppleSDKMac.knowledge_cache
+    cache = @cache = AppleSDKMac.knowledge_cache
     record = {
       id: -1, name: "TestSym", kind: "objc_method_class", signature: nil,
       abi: nil, documentation: nil, parameters_json: "[]",
@@ -153,7 +152,7 @@ class TestPublicApiDiscoverPolymorphic < Test::Unit::TestCase
   end
 
   def test_transient_overlays_db_records
-    cache = AppleSDKMac.knowledge_cache
+    cache = @cache = AppleSDKMac.knowledge_cache
     db_rec = cache.lookup_symbol(framework: "CoreMIDI", symbol: "MIDIClientCreate")
     omit "MIDIClientCreate not in Knowledge Base; cannot test overlay" unless db_rec
     overlay = { id: -2, name: "MIDIClientCreate", kind: "stub_for_test",
