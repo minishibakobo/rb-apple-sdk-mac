@@ -1,12 +1,13 @@
 # frozen_string_literal: true
 require "test-unit"
 require "sqlite3"
+require "rb_apple_sdk_knowledge"
+require "apple_sdk_mac/cache_dir"
 require "apple_sdk_mac/errors"
 require "apple_sdk_mac/glue_compiler/template_generator"
 
-KNOWLEDGE_DB = File.expand_path(
-  "../../.rb-apple-sdk-mac/knowledge/26.4.1/sdk_knowledge.sqlite",
-  __dir__
+KNOWLEDGE_DB = AppleSDKKnowledge.knowledge_path(
+  base_dir: File.join(AppleSDKMac.cache_dir, "knowledge")
 ).freeze
 
 class TestEmitterPhase2Smoke < Test::Unit::TestCase
