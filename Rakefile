@@ -190,6 +190,23 @@ namespace :apple do
     desc "Clear compiled glue, Swift sources, and the glue DB for SDK_VERSION"
     task clear_all: %i[clear_glue clear_db]
 
+    desc "Remove the compiled glue, Tier 1 glues, and Knowledge Bases of SDK versions other than the active SDK"
+    task :prune do
+      require "fileutils"
+      require "rb_apple_sdk_knowledge"
+      require_relative "lib/apple_sdk_mac/cache_dir"
+      root = AppleSDKMac.cache_dir
+      active = AppleSDKKnowledge::SDK.version
+      stale = [root, File.join(root, "glue"), File.join(root, "knowledge")].select { |base| File.directory?(base) }.flat_map do |base|
+        Dir.children(base).select { |name| name.match?(/\A[0-9.]+\z/) && name != active }.map { |name| File.join(base, name) }
+      end
+      puts "nothing to prune: no SDK version other than #{active} under #{root}" if stale.empty?
+      stale.each do |dir|
+        FileUtils.rm_rf(dir)
+        puts "pruned: #{dir}"
+      end
+    end
+
     desc "Remove all project-scoped artifacts (<project>/.rb-apple-sdk-mac)"
     task :clear do
       require "fileutils"
