@@ -65,6 +65,23 @@ namespace :apple do
       end
     end
 
+    desc "Remove the Knowledge Bases of SDK versions other than the active SDK"
+    task :prune do
+      require "fileutils"
+      require "rb_apple_sdk_knowledge"
+      require_relative "lib/apple_sdk_mac/cache_dir"
+      kb_base = File.join(AppleSDKMac.cache_dir, "knowledge")
+      next puts("nothing to prune: #{kb_base} does not exist") unless File.directory?(kb_base)
+      active = AppleSDKKnowledge::SDK.version
+      stale = Dir.children(kb_base).select { |name| name.match?(/\A[0-9.]+\z/) && name != active }
+      puts "nothing to prune: no SDK version other than #{active} in #{kb_base}" if stale.empty?
+      stale.each do |name|
+        dir = File.join(kb_base, name)
+        FileUtils.rm_rf(dir)
+        puts "pruned: #{dir}"
+      end
+    end
+
     desc "Rebuild the Knowledge Base in a detached screen session (log: tmp/longrun/<NAME>.log)"
     task :rebuild_async do
       require "fileutils"
