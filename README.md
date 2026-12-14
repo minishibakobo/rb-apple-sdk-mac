@@ -128,7 +128,7 @@ bundle install
 bundle exec rake test
 ```
 
-`rake test` validates `sig/apple_sdk_mac.rbs`, regenerates `CallbackPillarGenerated.swift` from `callback_signatures.yml`, builds the Swift runtime and the C extension, then runs `test/` (except `test/integration/`) and the top-level `knowledge/test/` files. Several tests read the Knowledge Base, so run `rake apple:knowledge:rebuild` first.
+`rake test` validates `sig/apple_sdk_mac.rbs`, regenerates `CallbackPillarGenerated.swift` from `callback_signatures.yml`, builds the Swift runtime and the C extension, runs `rake apple:knowledge:rebuild` when the active SDK has no completed Knowledge Base, then runs `test/` (except `test/integration/`) and the top-level `knowledge/test/` files.
 
 `rake test:release_quality` runs `rake test`, the README, examples, Knowledge Base, coverage, memory-leak, and concurrency suites under `test/integration/`, and `benchmark/dispatch_overhead.rb`. Run any other file under `test/integration/` with `bundle exec ruby -Ilib -Itest <file>`; `coverage_matrix_test.rb` and `examples_coreaudio_e2e_test.rb` run only with `APPLE_SDK_MAC_RUN_E2E=1`.
 

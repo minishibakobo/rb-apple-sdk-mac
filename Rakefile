@@ -52,6 +52,24 @@ namespace :apple do
       end
     end
 
+    desc "Rebuild the Knowledge Base when the active SDK has no completed one"
+    task :ensure do
+      require "sqlite3"
+      require "rb_apple_sdk_knowledge"
+      require_relative "lib/apple_sdk_mac/cache_dir"
+      path = AppleSDKKnowledge.knowledge_path(base_dir: File.join(AppleSDKMac.cache_dir, "knowledge"))
+      completed = File.exist?(path) && begin
+        db = SQLite3::Database.new(path, readonly: true)
+        !db.get_first_value("SELECT value FROM schema_meta WHERE key = 'sdk_version'").nil?
+      rescue SQLite3::SQLException => e
+        puts "incomplete Knowledge Base at #{path}: #{e.message}"
+        false
+      ensure
+        db&.close
+      end
+      Rake::Task["apple:knowledge:rebuild"].invoke unless completed
+    end
+
     desc "Remove the Knowledge Base SQLite under <project>/.rb-apple-sdk-mac/knowledge/"
     task :clean do
       require "fileutils"
@@ -196,7 +214,7 @@ task console: :compile do
   IRB.start
 end
 
-task test: %i[rbs compile]
+task test: %i[rbs compile apple:knowledge:ensure]
 
 namespace :test do
   desc "Run the release-quality suite (test + canonical + examples + coverage + leak + concurrent + bench)"

@@ -3,13 +3,10 @@ require "test_helper"
 require "sqlite3"
 
 class FullRebuildAssertionsTest < Test::Unit::TestCase
-  KB_PATH = Dir.glob(File.expand_path(
-    "../../.rb-apple-sdk-mac/knowledge/*/sdk_knowledge.sqlite",
-    __dir__
-  )).max_by { |p| File.mtime(p) }
+  KB_PATH = AppleSDKKnowledge.knowledge_path(base_dir: File.join(AppleSDKMac.cache_dir, "knowledge"))
 
   def setup
-    omit "Knowledge Base SQLite missing — run `bundle exec rake apple:knowledge:rebuild` first" if KB_PATH.nil? || !File.exist?(KB_PATH)
+    omit "Knowledge Base SQLite missing — run `bundle exec rake apple:knowledge:rebuild` first" unless File.exist?(KB_PATH)
     @db = SQLite3::Database.new(KB_PATH)
   end
 
